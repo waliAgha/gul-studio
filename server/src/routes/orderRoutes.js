@@ -12,9 +12,10 @@ const {
 
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
+const optionalAuthMiddleware = require("../middleware/optionalAuthMiddleware");
 
 // Customer
-router.post("/", authMiddleware, createOrder);
+router.post("/", optionalAuthMiddleware, createOrder);
 
 router.get("/my-orders", authMiddleware, getMyOrders);
 

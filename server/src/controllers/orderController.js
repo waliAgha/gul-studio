@@ -15,11 +15,28 @@ const createOrder = async (req, res) => {
     const productRepo = AppDataSource.getRepository("Product");
     const userRepo = AppDataSource.getRepository("User");
 
-    const user = await userRepo.findOne({
-      where: {
-        id: req.user.id,
-      },
-    });
+    let user = null;
+
+    // If logged in, use the logged-in user
+    if (req.user) {
+      user = await userRepo.findOne({
+        where: {
+          id: req.user.id,
+        },
+      });
+    }
+    // If guest, check if the entered email belongs to an existing account
+    else {
+      const existingUser = await userRepo.findOne({
+        where: {
+          email,
+        },
+      });
+
+      if (existingUser) {
+        user = existingUser;
+      }
+    }
 
     let totalPrice = 0;
 

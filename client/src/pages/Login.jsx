@@ -1,5 +1,9 @@
-import { reloadCart } from "../redux/slices/cartSlice";
-import { reloadWishlist } from "../redux/slices/wishlistSlice";
+import { reloadCart, mergeGuestCart } from "../redux/slices/cartSlice";
+
+import {
+  reloadWishlist,
+  mergeGuestWishlist,
+} from "../redux/slices/wishlistSlice";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -36,12 +40,21 @@ function Login() {
 
       dispatch(loginSuccess(data));
 
-      alert("Login Successful");
-
+      // Load this user's saved cart & wishlist
       dispatch(reloadCart());
       dispatch(reloadWishlist());
 
-      navigate("/");
+      // Merge guest data into this account
+      dispatch(mergeGuestCart());
+      dispatch(mergeGuestWishlist());
+
+      alert("Login Successful");
+
+      if (data.user.role === "admin") {
+        navigate("/admin/dashboard");
+      } else {
+        navigate("/");
+      }
     } catch (error) {
       alert(error.message);
     } finally {

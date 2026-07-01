@@ -11,7 +11,6 @@ import Profile from "../pages/Profile";
 import MyOrders from "../pages/MyOrders";
 <Route path="/orders" element={<MyOrders />} />;
 
-import AdminLogin from "../pages/admin/AdminLogin";
 import Dashboard from "../pages/admin/Dashboard";
 import Products from "../pages/admin/Products";
 import CreateProduct from "../pages/admin/CreateProduct";
@@ -43,7 +42,6 @@ function AppRoutes() {
       <Route path="/profile" element={<Profile />} />
       <Route path="/orders" element={<MyOrders />} />
 
-      <Route path="/admin/login" element={<AdminLogin />} />
       <Route
         path="/admin/dashboard"
         element={

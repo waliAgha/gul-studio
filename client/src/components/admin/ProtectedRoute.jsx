@@ -1,10 +1,15 @@
 import { Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 function ProtectedRoute({ children }) {
-  const token = localStorage.getItem("token");
+  const user = useSelector((state) => state.auth.user);
 
-  if (!token) {
-    return <Navigate to="/admin/login" replace />;
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role !== "admin") {
+    return <Navigate to="/" replace />;
   }
 
   return children;

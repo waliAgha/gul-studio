@@ -29,7 +29,7 @@ function LuxuryCollections() {
             Discover
           </p>
 
-          <h2 className="text-5xl font-serif mt-3"> Explore Collections</h2>
+          <h2 className="text-5xl font-serif mt-3"> Featured Collections</h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">

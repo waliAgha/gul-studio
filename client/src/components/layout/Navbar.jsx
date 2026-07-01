@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { useState } from "react";
 
+import AnnouncementBar from "./AnnouncementBar";
+
 import { reloadCart } from "../../redux/slices/cartSlice";
 import { reloadWishlist } from "../../redux/slices/wishlistSlice";
 
@@ -45,6 +47,7 @@ function Navbar() {
 
   return (
     <>
+      <AnnouncementBar />
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-20">
@@ -95,34 +98,61 @@ function Navbar() {
                   >
                     <FiUser />
 
-                    <span className="text-sm">
-                      {user?.name ? user.name.split(" ")[0] : "Account"}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span>{user.name}</span>
+
+                      {user.role === "admin" && (
+                        <span className="text-xs bg-black text-white px-2 py-1 rounded">
+                          ADMIN
+                        </span>
+                      )}
+                    </div>
                   </button>
 
                   {profileOpen && (
                     <div className="absolute right-0 mt-3 w-48 bg-white shadow-xl border rounded-lg overflow-hidden">
-                      <Link
-                        to="/profile"
-                        onClick={() => setProfileOpen(false)}
-                        className="block px-5 py-3 hover:bg-stone-100"
-                      >
-                        Profile
-                      </Link>
+                      {user?.role === "admin" ? (
+                        <>
+                          <Link
+                            to="/admin/dashboard"
+                            className="block px-6 py-3 hover:bg-gray-100"
+                            onClick={() => setProfileOpen(false)}
+                          >
+                            Dashboard
+                          </Link>
 
-                      <Link
-                        to="/orders"
-                        onClick={() => setProfileOpen(false)}
-                        className="block px-5 py-3 hover:bg-stone-100"
-                      >
-                        My Orders
-                      </Link>
+                          <Link
+                            to="/profile"
+                            className="block px-6 py-3 hover:bg-gray-100"
+                            onClick={() => setProfileOpen(false)}
+                          >
+                            Profile
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            to="/profile"
+                            className="block px-6 py-3 hover:bg-gray-100"
+                            onClick={() => setProfileOpen(false)}
+                          >
+                            Profile
+                          </Link>
+
+                          <Link
+                            to="/orders"
+                            className="block px-6 py-3 hover:bg-gray-100"
+                            onClick={() => setProfileOpen(false)}
+                          >
+                            My Orders
+                          </Link>
+                        </>
+                      )}
 
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2 px-5 py-3 hover:bg-red-50 text-left"
+                        className="w-full text-left px-6 py-3 hover:bg-gray-100"
                       >
-                        <FiLogOut />
                         Logout
                       </button>
                     </div>

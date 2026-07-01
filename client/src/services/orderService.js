@@ -3,14 +3,17 @@ const API_URL = "http://localhost:5000/api/orders";
 export const createOrder = async (orderData) => {
   const token = localStorage.getItem("token");
 
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   const response = await fetch(API_URL, {
     method: "POST",
-
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-
+    headers,
     body: JSON.stringify(orderData),
   });
 

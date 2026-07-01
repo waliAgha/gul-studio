@@ -81,6 +81,25 @@ const cartSlice = createSlice({
     reloadCart: (state) => {
       state.items = loadCart();
     },
+    mergeGuestCart: (state) => {
+      state.items = loadCart();
+
+      const guestCart = JSON.parse(localStorage.getItem("guest_cart")) || [];
+
+      guestCart.forEach((guestItem) => {
+        const existing = state.items.find((item) => item.id === guestItem.id);
+
+        if (existing) {
+          existing.quantity += guestItem.quantity;
+        } else {
+          state.items.push(guestItem);
+        }
+      });
+
+      saveCart(state.items);
+
+      localStorage.removeItem("guest_cart");
+    },
   },
 });
 
@@ -91,6 +110,7 @@ export const {
   decreaseQuantity,
   clearCart,
   reloadCart,
+  mergeGuestCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

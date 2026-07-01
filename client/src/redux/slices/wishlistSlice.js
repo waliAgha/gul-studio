@@ -55,6 +55,22 @@ const wishlistSlice = createSlice({
     reloadWishlist: (state) => {
       state.items = loadWishlist();
     },
+    mergeGuestWishlist: (state) => {
+      const guestWishlist =
+        JSON.parse(localStorage.getItem("guest_wishlist")) || [];
+
+      guestWishlist.forEach((guestItem) => {
+        const exists = state.items.find((item) => item.id === guestItem.id);
+
+        if (!exists) {
+          state.items.push(guestItem);
+        }
+      });
+
+      saveWishlist(state.items);
+
+      localStorage.removeItem("guest_wishlist");
+    },
   },
 });
 
@@ -63,6 +79,7 @@ export const {
   removeFromWishlist,
   clearWishlist,
   reloadWishlist,
+  mergeGuestWishlist,
 } = wishlistSlice.actions;
 
 export default wishlistSlice.reducer;
