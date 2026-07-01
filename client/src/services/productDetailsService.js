@@ -1,0 +1,11 @@
+const API_URL = "http://localhost:5000/api/products";
+
+export const getProductBySlug = async (slug) => {
+  const response = await fetch(`${API_URL}/slug/${slug}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch product");
+  }
+
+  return response.json();
+};
