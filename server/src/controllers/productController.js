@@ -8,6 +8,7 @@ const createProduct = async (req, res) => {
       description,
       price,
       image,
+      images,
       stock,
       featured,
       categoryId,
@@ -33,6 +34,7 @@ const createProduct = async (req, res) => {
       description,
       price,
       image,
+      images: images || [],
       stock,
       featured,
       category,
@@ -126,6 +128,7 @@ const updateProduct = async (req, res) => {
       description,
       price,
       image,
+      images,
       stock,
       featured,
       categoryId,
@@ -168,6 +171,7 @@ const updateProduct = async (req, res) => {
     product.description = description;
     product.price = price;
     product.image = image;
+    product.images = images || [];
     product.stock = stock;
     product.featured = featured;
 

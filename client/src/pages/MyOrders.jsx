@@ -50,41 +50,43 @@ function MyOrders() {
     <>
       <Navbar />
 
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <h1 className="text-5xl font-serif mb-12">My Orders</h1>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-20">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 sm:mb-12">
+          My Orders
+        </h1>
 
         {orders.length === 0 ? (
-          <div className="border rounded-xl p-12 text-center">
-            <h2 className="text-3xl mb-4">No Orders Yet</h2>
+          <div className="border rounded-xl p-8 sm:p-12 text-center">
+            <h2 className="text-xl sm:text-3xl mb-3 sm:mb-4">No Orders Yet</h2>
 
-            <p className="text-gray-500">
+            <p className="text-sm sm:text-base text-gray-500">
               Once you place an order, it will appear here.
             </p>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="border rounded-xl p-6 hover:shadow-md transition"
+                className="border rounded-xl p-4 sm:p-6 hover:shadow-md transition"
               >
-                <div className="flex justify-between items-center">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                   <div>
-                    <h2 className="text-2xl font-semibold">
+                    <h2 className="text-lg sm:text-2xl font-semibold">
                       Order #{order.id}
                     </h2>
 
-                    <p className="text-gray-500 mt-2">
+                    <p className="text-sm sm:text-base text-gray-500 mt-1 sm:mt-2">
                       {new Date(order.createdAt).toLocaleDateString()}
                     </p>
                   </div>
 
-                  <div className="text-right">
-                    <p className="text-xl font-semibold">
+                  <div className="sm:text-right">
+                    <p className="text-lg sm:text-xl font-semibold">
                       Rs. {Number(order.totalPrice).toLocaleString()}
                     </p>
 
-                    <span className="inline-block mt-2 px-4 py-1 rounded-full bg-stone-100">
+                    <span className="inline-block mt-1 sm:mt-2 px-4 py-1 rounded-full bg-stone-100 text-sm">
                       {order.status}
                     </span>
                   </div>

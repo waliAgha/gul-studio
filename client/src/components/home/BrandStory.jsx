@@ -35,27 +35,27 @@ function BrandStory() {
     : `http://localhost:5000${brand.image}`;
 
   return (
-    <section className="bg-[#faf7f2] py-28">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
+    <section className="bg-[#faf7f2] py-14 sm:py-20 lg:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-20 items-center">
           {/* Left */}
 
           <div>
-            <p className="uppercase tracking-[0.45em] text-sm text-[#B08D57] mb-5">
+            <p className="uppercase tracking-[0.3em] sm:tracking-[0.45em] text-xs sm:text-sm text-[#B08D57] mb-3 sm:mb-5">
               {brand.subtitle}
             </p>
 
-            <h2 className="text-5xl leading-tight font-light mb-8 whitespace-pre-line">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl leading-tight font-light mb-4 sm:mb-8 whitespace-pre-line">
               {brand.title}
             </h2>
 
-            <p className="text-gray-600 leading-8 text-lg mb-10">
+            <p className="text-gray-600 leading-6 sm:leading-8 text-sm sm:text-lg mb-6 sm:mb-10">
               {brand.description}
             </p>
 
             <Link
               to={brand.buttonLink}
-              className="inline-block bg-black text-white! px-10 py-4 uppercase tracking-[0.25em] text-sm hover:bg-[#B08D57] transition"
+              className="inline-block bg-black text-white! px-7 py-3 sm:px-10 sm:py-4 uppercase tracking-[0.2em] sm:tracking-[0.25em] text-xs sm:text-sm hover:bg-[#B08D57] transition"
             >
               {brand.buttonText}
             </Link>
@@ -67,7 +67,7 @@ function BrandStory() {
             <img
               src={imageUrl}
               alt={brand.title}
-              className="rounded-lg object-cover h-[600px] w-full"
+              className="rounded-lg object-cover h-[300px] sm:h-[420px] lg:h-[600px] w-full"
             />
           </div>
         </div>

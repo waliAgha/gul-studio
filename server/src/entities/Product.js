@@ -2,7 +2,6 @@ const { EntitySchema } = require("typeorm");
 
 module.exports = new EntitySchema({
   name: "Product",
-
   tableName: "products",
 
   columns: {
@@ -30,7 +29,13 @@ module.exports = new EntitySchema({
     },
 
     image: {
+      type: "text", // keep this as the "main"/fallback image
+    },
+
+    images: {
       type: "text",
+      array: true,
+      default: () => "'{}'",
     },
 
     stock: {

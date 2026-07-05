@@ -53,72 +53,96 @@ function Categories() {
 
   return (
     <AdminLayout>
-      <div className="p-10">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-4xl font-bold">Categories</h1>
+      <div className="p-4 sm:p-6 lg:p-10">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
+            Categories
+          </h1>
 
           <Link
             to="/admin/categories/create"
-            className="bg-black text-white px-6 py-3"
+            className="bg-black text-white! px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base text-center rounded-lg"
           >
             Add Category
           </Link>
         </div>
 
-        <table className="w-full border">
-          <thead>
-            <tr className="border-b">
-              <th className="p-4 text-left">Image</th>
-              <th className="p-4 text-left">Name</th>
-              <th className="p-4 text-left">Slug</th>
-              <th className="p-4 text-left">Featured</th>
-              <th className="p-4 text-left">Order</th>
-              <th className="p-4 text-left">Actions</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {categories.map((category) => (
-              <tr key={category.id} className="border-b">
-                <td className="p-4">
-                  {category.image ? (
-                    <img
-                      src={getImageUrl(category.image, "categories")}
-                      alt={category.name}
-                      className="w-16 h-16 object-cover rounded"
-                    />
-                  ) : (
-                    <span>No Image</span>
-                  )}
-                </td>
-
-                <td className="p-4">{category.name}</td>
-
-                <td className="p-4">{category.slug}</td>
-
-                <td className="p-4">{category.featured ? "Yes" : "No"}</td>
-
-                <td className="p-4">{category.displayOrder}</td>
-
-                <td className="p-4">
-                  <Link
-                    to={`/admin/categories/edit/${category.id}`}
-                    className="mr-4 text-blue-600"
-                  >
-                    Edit
-                  </Link>
-
-                  <button
-                    onClick={() => handleDelete(category.id)}
-                    className="text-red-600"
-                  >
-                    Delete
-                  </button>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full border min-w-[700px]">
+            <thead>
+              <tr className="border-b">
+                <th className="p-3 sm:p-4 text-left text-sm sm:text-base">
+                  Image
+                </th>
+                <th className="p-3 sm:p-4 text-left text-sm sm:text-base">
+                  Name
+                </th>
+                <th className="p-3 sm:p-4 text-left text-sm sm:text-base">
+                  Slug
+                </th>
+                <th className="p-3 sm:p-4 text-left text-sm sm:text-base">
+                  Featured
+                </th>
+                <th className="p-3 sm:p-4 text-left text-sm sm:text-base">
+                  Order
+                </th>
+                <th className="p-3 sm:p-4 text-left text-sm sm:text-base">
+                  Actions
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+
+            <tbody>
+              {categories.map((category) => (
+                <tr key={category.id} className="border-b">
+                  <td className="p-3 sm:p-4">
+                    {category.image ? (
+                      <img
+                        src={getImageUrl(category.image, "categories")}
+                        alt={category.name}
+                        className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded"
+                      />
+                    ) : (
+                      <span className="text-sm">No Image</span>
+                    )}
+                  </td>
+
+                  <td className="p-3 sm:p-4 text-sm sm:text-base">
+                    {category.name}
+                  </td>
+
+                  <td className="p-3 sm:p-4 text-sm sm:text-base">
+                    {category.slug}
+                  </td>
+
+                  <td className="p-3 sm:p-4 text-sm sm:text-base">
+                    {category.featured ? "Yes" : "No"}
+                  </td>
+
+                  <td className="p-3 sm:p-4 text-sm sm:text-base">
+                    {category.displayOrder}
+                  </td>
+
+                  <td className="p-3 sm:p-4 text-sm sm:text-base whitespace-nowrap">
+                    <Link
+                      to={`/admin/categories/edit/${category.id}`}
+                      className="mr-4 text-blue-600"
+                    >
+                      Edit
+                    </Link>
+
+                    <button
+                      onClick={() => handleDelete(category.id)}
+                      className="text-red-600"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </AdminLayout>
   );

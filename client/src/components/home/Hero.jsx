@@ -35,7 +35,7 @@ function Hero() {
     : `http://localhost:5000${hero.image}`;
 
   return (
-    <section className="relative h-[90vh] overflow-hidden">
+    <section className="relative h-[70vh] sm:h-[80vh] lg:h-[90vh] overflow-hidden">
       {/* Background Image */}
 
       <img
@@ -51,23 +51,23 @@ function Hero() {
       {/* Content */}
 
       <div className="relative z-10 flex h-full items-center">
-        <div className="max-w-7xl mx-auto px-6 w-full">
-          <div className="max-w-xl text-white ml-4 lg:ml-0">
-            <p className="uppercase tracking-[0.45em] text-sm text-[#E8DCC5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+          <div className="max-w-xl text-white">
+            <p className="uppercase tracking-[0.3em] sm:tracking-[0.45em] text-xs sm:text-sm text-[#E8DCC5]">
               {hero.subtitle}
             </p>
 
-            <h1 className="text-7xl lg:text-8xl leading-none whitespace-pre-line">
+            <h1 className="text-4xl sm:text-6xl lg:text-8xl leading-tight sm:leading-none whitespace-pre-line mt-2">
               {hero.title}
             </h1>
 
-            <p className="mt-8 text-lg leading-8 text-gray-200 max-w-xl">
+            <p className="mt-4 sm:mt-8 text-sm sm:text-lg leading-6 sm:leading-8 text-gray-200 max-w-xl">
               {hero.description}
             </p>
 
             <Link
               to={hero.buttonLink}
-              className="group relative inline-flex items-center gap-3 mt-10 px-10 py-4 overflow-hidden border border-white uppercase tracking-[0.25em] text-sm text-white transition-all duration-500"
+              className="group relative inline-flex items-center gap-2 sm:gap-3 mt-6 sm:mt-10 px-6 py-3 sm:px-10 sm:py-4 overflow-hidden border border-white uppercase tracking-[0.15em] sm:tracking-[0.25em] text-xs sm:text-sm text-white transition-all duration-500"
             >
               <span className="absolute inset-0 bg-white scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100"></span>
 

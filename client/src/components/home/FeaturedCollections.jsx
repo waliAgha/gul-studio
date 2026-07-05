@@ -22,17 +22,19 @@ function LuxuryCollections() {
   }, []);
 
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-16 text-center">
-          <p className="uppercase tracking-[0.35em] text-sm text-stone-500">
+    <section className="py-12 sm:py-18 lg:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="mb-8 sm:mb-16 text-center">
+          <p className="uppercase tracking-[0.25em] sm:tracking-[0.35em] text-xs sm:text-sm text-stone-500">
             Discover
           </p>
 
-          <h2 className="text-5xl font-serif mt-3"> Featured Collections</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif mt-2 sm:mt-3">
+            Featured Collections
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10">
           {categories.map((category) => (
             <Link
               key={category.id}
@@ -42,15 +44,19 @@ function LuxuryCollections() {
               <img
                 src={getImageUrl(category.image, "categories")}
                 alt={category.name}
-                className="w-full h-[520px] object-cover transition duration-700 group-hover:scale-110"
+                className="w-full h-[280px] sm:h-[400px] lg:h-[520px] object-cover transition duration-700 group-hover:scale-110"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition group-hover:from-black/80" />
 
-              <div className="absolute bottom-10 left-10 text-white">
-                <h3 className="text-4xl font-serif mb-2">{category.name}</h3>
+              <div className="absolute bottom-5 left-5 sm:bottom-10 sm:left-10 text-white">
+                <h3 className="text-xl sm:text-3xl lg:text-4xl font-serif mb-1 sm:mb-2">
+                  {category.name}
+                </h3>
 
-                <p className="uppercase tracking-[0.3em] text-sm">Shop Now →</p>
+                <p className="uppercase tracking-[0.2em] sm:tracking-[0.3em] text-xs sm:text-sm">
+                  Shop Now →
+                </p>
               </div>
             </Link>
           ))}

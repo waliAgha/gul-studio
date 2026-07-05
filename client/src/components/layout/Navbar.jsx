@@ -12,7 +12,8 @@ import {
   FiHeart,
   FiShoppingBag,
   FiUser,
-  FiLogOut,
+  FiMenu,
+  FiX,
 } from "react-icons/fi";
 
 import SearchBar from "../search/SearchBar";
@@ -23,40 +24,45 @@ function Navbar() {
   const dispatch = useDispatch();
 
   const [searchOpen, setSearchOpen] = useState(false);
-
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const cartItems = useSelector((state) => state.cart.items);
-
   const wishlistItems = useSelector((state) => state.wishlist.items);
-
   const user = useSelector((state) => state.auth.user);
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-
   const wishlistCount = wishlistItems.length;
 
   const handleLogout = () => {
     dispatch(logout());
-
     dispatch(reloadCart());
     dispatch(reloadWishlist());
-
     setProfileOpen(false);
+    setMobileMenuOpen(false);
   };
 
   return (
     <>
       <AnnouncementBar />
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center justify-between h-16 sm:h-20">
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden text-2xl"
+              aria-label="Open menu"
+            >
+              <FiMenu />
+            </button>
+
             <Link to="/" className="group">
-              <h1 className="text-3xl font-light tracking-[0.35em] group-hover:text-[#D6C6A8] transition">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-light tracking-[0.2em] sm:tracking-[0.35em] group-hover:text-[#D6C6A8] transition">
                 GUL STUDIO
               </h1>
 
-              <p className="text-[10px] uppercase tracking-[0.45em] text-gray-500 mt-1">
+              <p className="hidden sm:block text-[10px] uppercase tracking-[0.45em] text-gray-500 mt-1">
                 Timeless Elegance
               </p>
             </Link>
@@ -71,22 +77,20 @@ function Navbar() {
               </Link>
             </nav>
 
-            <div className="flex items-center gap-7">
+            <div className="flex items-center gap-4 sm:gap-7">
               {/* Search */}
-
               <button
                 onClick={() => setSearchOpen(true)}
-                className="text-xl hover:text-[#D6C6A8] transition"
+                className="text-lg sm:text-xl hover:text-[#D6C6A8] transition"
               >
                 <FiSearch />
               </button>
 
-              {/* User */}
-
+              {/* User - hide name on small screens */}
               {!user ? (
                 <Link
                   to="/login"
-                  className="text-xl hover:text-[#D6C6A8] transition"
+                  className="text-lg sm:text-xl hover:text-[#D6C6A8] transition"
                 >
                   <FiUser />
                 </Link>
@@ -96,9 +100,9 @@ function Navbar() {
                     onClick={() => setProfileOpen(!profileOpen)}
                     className="flex items-center gap-2 hover:text-[#D6C6A8] transition"
                   >
-                    <FiUser />
+                    <FiUser className="text-lg sm:text-xl" />
 
-                    <div className="flex items-center gap-2">
+                    <div className="hidden sm:flex items-center gap-2">
                       <span>{user.name}</span>
 
                       {user.role === "admin" && (
@@ -110,7 +114,7 @@ function Navbar() {
                   </button>
 
                   {profileOpen && (
-                    <div className="absolute right-0 mt-3 w-48 bg-white shadow-xl border rounded-lg overflow-hidden">
+                    <div className="absolute right-0 mt-3 w-48 bg-white shadow-xl border rounded-lg overflow-hidden z-50">
                       {user?.role === "admin" ? (
                         <>
                           <Link
@@ -161,10 +165,9 @@ function Navbar() {
               )}
 
               {/* Wishlist */}
-
               <Link
                 to="/wishlist"
-                className="relative text-xl hover:text-red-500 transition"
+                className="relative text-lg sm:text-xl hover:text-red-500 transition"
               >
                 <FiHeart />
 
@@ -176,10 +179,9 @@ function Navbar() {
               </Link>
 
               {/* Cart */}
-
               <Link
                 to="/cart"
-                className="relative text-xl hover:text-[#D6C6A8] transition"
+                className="relative text-lg sm:text-xl hover:text-[#D6C6A8] transition"
               >
                 <FiShoppingBag />
 
@@ -193,6 +195,56 @@ function Navbar() {
           </div>
         </div>
       </header>
+
+      {/* Mobile menu drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[60] md:hidden">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+
+          {/* Drawer */}
+          <div className="absolute left-0 top-0 h-full w-72 bg-white shadow-xl p-6">
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-2xl mb-10"
+              aria-label="Close menu"
+            >
+              <FiX />
+            </button>
+
+            <nav className="flex flex-col gap-6 uppercase tracking-[0.18em] text-sm">
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-[#D6C6A8] transition"
+              >
+                Home
+              </Link>
+
+              <Link
+                to="/shop"
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-[#D6C6A8] transition"
+              >
+                Shop
+              </Link>
+
+              {!user && (
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="hover:text-[#D6C6A8] transition"
+                >
+                  Login
+                </Link>
+              )}
+            </nav>
+          </div>
+        </div>
+      )}
 
       <SearchBar open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>

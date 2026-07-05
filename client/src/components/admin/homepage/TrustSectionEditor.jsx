@@ -59,18 +59,23 @@ function TrustSectionEditor({ goBack }) {
 
   return (
     <div>
-      <button onClick={goBack} className="text-gray-500 mb-6">
+      <button
+        onClick={goBack}
+        className="text-sm sm:text-base text-gray-500 mb-4 sm:mb-6"
+      >
         ← Homepage CMS
       </button>
 
-      <h1 className="text-4xl font-semibold mb-10">Trust Section</h1>
+      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold mb-6 sm:mb-10">
+        Trust Section
+      </h1>
 
-      <div className="grid lg:grid-cols-2 gap-10">
+      <div className="grid lg:grid-cols-2 gap-6 sm:gap-10">
         {/* Editor */}
 
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           <input
-            className="border p-3 rounded-lg w-full"
+            className="border p-2.5 sm:p-3 rounded-lg w-full text-sm sm:text-base"
             placeholder="Section Title"
             value={trust.title}
             onChange={(e) =>
@@ -82,9 +87,9 @@ function TrustSectionEditor({ goBack }) {
           />
 
           {trust.cards.map((card, index) => (
-            <div key={index} className="border rounded-xl p-5 space-y-3">
+            <div key={index} className="border rounded-xl p-4 sm:p-5 space-y-3">
               <input
-                className="border p-3 rounded w-full"
+                className="border p-2.5 sm:p-3 rounded w-full text-sm sm:text-base"
                 placeholder="Card Title"
                 value={card.title}
                 onChange={(e) => updateCard(index, "title", e.target.value)}
@@ -92,7 +97,7 @@ function TrustSectionEditor({ goBack }) {
 
               <textarea
                 rows="3"
-                className="border p-3 rounded w-full"
+                className="border p-2.5 sm:p-3 rounded w-full text-sm sm:text-base"
                 placeholder="Description"
                 value={card.description}
                 onChange={(e) =>
@@ -104,7 +109,7 @@ function TrustSectionEditor({ goBack }) {
 
           <button
             onClick={saveTrust}
-            className="w-full bg-black text-white py-4 rounded-xl"
+            className="w-full bg-black text-white py-3 sm:py-4 rounded-xl text-sm sm:text-base"
           >
             {saving ? "Saving..." : "Save Changes"}
           </button>
@@ -113,17 +118,23 @@ function TrustSectionEditor({ goBack }) {
         {/* Preview */}
 
         <div>
-          <h2 className="text-3xl font-semibold mb-8">{trust.title}</h2>
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-5 sm:mb-8">
+            {trust.title}
+          </h2>
 
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {trust.cards.map((card, index) => (
               <div
                 key={index}
-                className="border rounded-xl p-6 bg-white shadow-sm"
+                className="border rounded-xl p-4 sm:p-6 bg-white shadow-sm"
               >
-                <h3 className="font-semibold text-xl">{card.title}</h3>
+                <h3 className="font-semibold text-lg sm:text-xl">
+                  {card.title}
+                </h3>
 
-                <p className="text-gray-600 mt-2">{card.description}</p>
+                <p className="text-sm sm:text-base text-gray-600 mt-2">
+                  {card.description}
+                </p>
               </div>
             ))}
           </div>

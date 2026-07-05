@@ -28,23 +28,23 @@ function ShopTheLook() {
   };
 
   return (
-    <section className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="uppercase tracking-[0.4em] text-sm text-[#B08D57]">
+    <section className="py-14 sm:py-20 lg:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 sm:mb-16">
+          <p className="uppercase tracking-[0.3em] sm:tracking-[0.4em] text-xs sm:text-sm text-[#B08D57]">
             Inspiration
           </p>
 
-          <h2 className="text-5xl font-light mt-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light mt-3">
             {shop.title || "Shop The Look"}
           </h2>
 
-          <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
+          <p className="mt-3 sm:mt-5 text-sm sm:text-base text-gray-500 max-w-2xl mx-auto">
             {shop.description}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-10">
           {shop.products?.map((product) => (
             <div
               key={product.id}
@@ -53,25 +53,27 @@ function ShopTheLook() {
               <img
                 src={product.image}
                 alt={product.title}
-                className="h-[650px] w-full object-cover duration-700 group-hover:scale-110"
+                className="h-[380px] sm:h-[500px] lg:h-[650px] w-full object-cover duration-700 group-hover:scale-110"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-              <div className="absolute bottom-10 left-10 text-white">
-                <p className="uppercase tracking-[0.3em] text-sm">
+              <div className="absolute bottom-5 left-5 sm:bottom-10 sm:left-10 text-white">
+                <p className="uppercase tracking-[0.2em] sm:tracking-[0.3em] text-xs sm:text-sm">
                   {product.category?.name}
                 </p>
 
-                <h3 className="text-4xl font-light mt-3">{product.title}</h3>
+                <h3 className="text-xl sm:text-3xl lg:text-4xl font-light mt-2 sm:mt-3">
+                  {product.title}
+                </h3>
 
-                <p className="mt-3 text-xl font-medium">
+                <p className="mt-1 sm:mt-3 text-base sm:text-xl font-medium">
                   Rs. {Number(product.price).toLocaleString()}
                 </p>
 
                 <Link
                   to={`/product/${product.slug}`}
-                  className="inline-block mt-8 border border-white px-8 py-3 uppercase tracking-[0.2em] text-sm hover:bg-white hover:text-black transition"
+                  className="inline-block mt-4 sm:mt-8 border border-white px-5 py-2 sm:px-8 sm:py-3 uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs sm:text-sm hover:bg-white hover:text-black transition"
                 >
                   Shop Now
                 </Link>

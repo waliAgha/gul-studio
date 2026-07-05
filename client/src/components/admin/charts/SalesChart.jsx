@@ -59,7 +59,41 @@ function SalesChart({ orders }) {
     ],
   };
 
-  return <Line data={data} />;
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        labels: {
+          font: {
+            size: 11,
+          },
+        },
+      },
+    },
+    scales: {
+      x: {
+        ticks: {
+          font: {
+            size: 10,
+          },
+        },
+      },
+      y: {
+        ticks: {
+          font: {
+            size: 10,
+          },
+        },
+      },
+    },
+  };
+
+  return (
+    <div className="relative h-[220px] sm:h-[320px] lg:h-[380px] w-full">
+      <Line data={data} options={options} />
+    </div>
+  );
 }
 
 export default SalesChart;

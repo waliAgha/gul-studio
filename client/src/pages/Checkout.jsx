@@ -1,141 +1,105 @@
-import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 
-import { clearCart } from "../redux/slices/cartSlice";
-import { createOrder } from "../services/orderService";
+import { getMyOrders } from "../services/myOrdersService";
 
-function Checkout() {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+function MyOrders() {
+  const user = useSelector((state) => state.auth.user);
 
-  const cartItems = useSelector((state) => state.cart.items);
+  const [orders, setOrders] = useState([]);
 
-  const total = cartItems.reduce(
-    (sum, item) => sum + Number(item.price) * item.quantity,
-    0,
-  );
+  const [loading, setLoading] = useState(true);
 
-  const [form, setForm] = useState({
-    customerName: "",
-    phone: "",
-    email: "",
-    address: "",
-  });
+  useEffect(() => {
+    const fetchOrders = async () => {
+      try {
+        const data = await getMyOrders();
 
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-  };
+        setOrders(data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+    fetchOrders();
+  }, []);
 
-    if (cartItems.length === 0) {
-      alert("Your cart is empty.");
-      return;
-    }
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
 
-    try {
-      await createOrder({
-        ...form,
-
-        items: cartItems.map((item) => ({
-          productId: item.id,
-          quantity: item.quantity,
-        })),
-      });
-
-      dispatch(clearCart());
-
-      navigate("/order-success");
-    } catch (error) {
-      console.error(error);
-
-      alert("Order Failed");
-    }
-  };
+  if (loading) {
+    return (
+      <>
+        <Navbar />
+        <div className="min-h-[70vh] flex items-center justify-center">
+          Loading...
+        </div>
+        <Footer />
+      </>
+    );
+  }
 
   return (
     <>
       <Navbar />
 
-      <div className="container mx-auto px-6 py-16">
-        <h1 className="text-4xl font-bold mb-10">Checkout</h1>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-20">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 sm:mb-12">
+          My Orders
+        </h1>
 
-        <div className="grid md:grid-cols-2 gap-10">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <input
-              name="customerName"
-              placeholder="Full Name"
-              className="border w-full p-3"
-              onChange={handleChange}
-              required
-            />
+        {orders.length === 0 ? (
+          <div className="border rounded-xl p-8 sm:p-12 text-center">
+            <h2 className="text-xl sm:text-3xl mb-3 sm:mb-4">No Orders Yet</h2>
 
-            <input
-              name="phone"
-              placeholder="Phone"
-              className="border w-full p-3"
-              onChange={handleChange}
-              required
-            />
+            <p className="text-sm sm:text-base text-gray-500">
+              Once you place an order, it will appear here.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4 sm:space-y-6">
+            {orders.map((order) => (
+              <div
+                key={order.id}
+                className="border rounded-xl p-4 sm:p-6 hover:shadow-md transition"
+              >
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+                  <div>
+                    <h2 className="text-lg sm:text-2xl font-semibold">
+                      Order #{order.id}
+                    </h2>
 
-            <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              className="border w-full p-3"
-              onChange={handleChange}
-              required
-            />
+                    <p className="text-sm sm:text-base text-gray-500 mt-1 sm:mt-2">
+                      {new Date(order.createdAt).toLocaleDateString()}
+                    </p>
+                  </div>
 
-            <textarea
-              name="address"
-              placeholder="Address"
-              className="border w-full p-3"
-              rows="5"
-              onChange={handleChange}
-              required
-            />
+                  <div className="sm:text-right">
+                    <p className="text-lg sm:text-xl font-semibold">
+                      Rs. {Number(order.totalPrice).toLocaleString()}
+                    </p>
 
-            <button className="bg-black text-white px-8 py-4 w-full">
-              Place Order (Cash on Delivery)
-            </button>
-          </form>
-
-          <div className="border p-6">
-            <h2 className="text-2xl font-bold mb-6">Order Summary</h2>
-
-            {cartItems.map((item) => (
-              <div key={item.id} className="flex justify-between mb-3">
-                <span>
-                  {item.title} × {item.quantity}
-                </span>
-
-                <span>Rs. {item.price * item.quantity}</span>
+                    <span className="inline-block mt-1 sm:mt-2 px-4 py-1 rounded-full bg-stone-100 text-sm">
+                      {order.status}
+                    </span>
+                  </div>
+                </div>
               </div>
             ))}
-
-            <hr className="my-6" />
-
-            <div className="flex justify-between text-xl font-bold">
-              <span>Total</span>
-
-              <span>Rs. {total}</span>
-            </div>
           </div>
-        </div>
-      </div>
+        )}
+      </section>
 
       <Footer />
     </>
   );
 }
 
-export default Checkout;
+export default MyOrders;

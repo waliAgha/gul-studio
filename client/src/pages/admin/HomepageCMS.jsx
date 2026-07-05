@@ -15,11 +15,13 @@ function HomepageCMS() {
 
   return (
     <AdminLayout>
-      <div className="p-10">
-        <h1 className="text-4xl font-semibold mb-10">Homepage CMS</h1>
+      <div className="p-4 sm:p-6 lg:p-10">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold mb-6 sm:mb-10">
+          Homepage CMS
+        </h1>
 
         {!activeSection && (
-          <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-8">
             <SectionCard
               title="Hero Banner"
               description="Main banner displayed on homepage."

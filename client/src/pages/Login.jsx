@@ -62,19 +62,22 @@ function Login() {
     }
   };
 
+  // Login.jsx — only the JSX return changed, rest of the file stays identical
   return (
     <>
       <Navbar />
 
-      <section className="min-h-[80vh] flex items-center justify-center px-6 py-20">
-        <div className="w-full max-w-md border rounded-xl p-10 shadow-sm">
-          <h1 className="text-4xl font-serif text-center mb-8">Welcome Back</h1>
+      <section className="min-h-[80vh] flex items-center justify-center px-4 sm:px-6 py-12 sm:py-20">
+        <div className="w-full max-w-md border rounded-xl p-6 sm:p-10 shadow-sm">
+          <h1 className="text-2xl sm:text-4xl font-serif text-center mb-6 sm:mb-8">
+            Welcome Back
+          </h1>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <input
               type="email"
               placeholder="Email Address"
-              className="border w-full p-4 rounded outline-none"
+              className="border w-full p-3 sm:p-4 rounded outline-none text-sm sm:text-base"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -83,7 +86,7 @@ function Login() {
             <input
               type="password"
               placeholder="Password"
-              className="border w-full p-4 rounded outline-none"
+              className="border w-full p-3 sm:p-4 rounded outline-none text-sm sm:text-base"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -91,13 +94,13 @@ function Login() {
 
             <button
               disabled={loading}
-              className="w-full bg-black text-white py-4 uppercase tracking-[0.2em] hover:bg-stone-800 transition"
+              className="w-full bg-black text-white py-3 sm:py-4 uppercase tracking-[0.2em] text-sm hover:bg-stone-800 transition"
             >
               {loading ? "Signing In..." : "Login"}
             </button>
           </form>
 
-          <p className="mt-8 text-center text-gray-500">
+          <p className="mt-6 sm:mt-8 text-center text-sm sm:text-base text-gray-500">
             Don't have an account?
             <Link to="/register" className="ml-2 text-black font-medium">
               Register

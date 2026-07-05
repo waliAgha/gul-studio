@@ -4,22 +4,10 @@ import { FiTruck, FiRefreshCcw, FiShield, FiAward } from "react-icons/fi";
 function TrustSection() {
   const [trust, setTrust] = useState({
     cards: [
-      {
-        title: "Free Shipping",
-        description: "On Orders Above Rs. 5000",
-      },
-      {
-        title: "Easy Returns",
-        description: "7 Days Return Policy",
-      },
-      {
-        title: "Secure Payments",
-        description: "100% Safe Checkout",
-      },
-      {
-        title: "Premium Quality",
-        description: "Luxury Fabrics",
-      },
+      { title: "Free Shipping", description: "On Orders Above Rs. 5000" },
+      { title: "Easy Returns", description: "7 Days Return Policy" },
+      { title: "Secure Payments", description: "100% Safe Checkout" },
+      { title: "Premium Quality", description: "Luxury Fabrics" },
     ],
   });
 
@@ -42,25 +30,27 @@ function TrustSection() {
   };
 
   const icons = [
-    <FiTruck size={28} />,
-    <FiRefreshCcw size={28} />,
-    <FiShield size={28} />,
-    <FiAward size={28} />,
+    <FiTruck size={24} />,
+    <FiRefreshCcw size={24} />,
+    <FiShield size={24} />,
+    <FiAward size={24} />,
   ];
 
   return (
     <section className="border-y bg-[#faf8f4]">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-3 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
           {trust.cards?.map((item, index) => (
             <div key={index} className="text-center">
-              <div className="flex justify-center text-[#B79B6C] mb-4">
+              <div className="flex justify-center text-[#B79B6C] mb-2 sm:mb-4">
                 {icons[index]}
               </div>
 
-              <h3 className="font-semibold text-lg">{item.title}</h3>
+              <h3 className="font-semibold text-sm sm:text-lg">{item.title}</h3>
 
-              <p className="text-gray-500 text-sm mt-2">{item.description}</p>
+              <p className="text-gray-500 text-xs sm:text-sm mt-1 sm:mt-2">
+                {item.description}
+              </p>
             </div>
           ))}
         </div>

@@ -82,19 +82,50 @@ function Shop() {
     <>
       <Navbar />
 
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="mb-16">
-          <p className="uppercase tracking-[0.35em] text-sm text-stone-500">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+        <div className="mb-8 sm:mb-16">
+          <p className="uppercase tracking-[0.25em] sm:tracking-[0.35em] text-xs sm:text-sm text-stone-500">
             Gul Studio
           </p>
 
-          <h1 className="text-6xl font-serif mt-3">Shop</h1>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif mt-2 sm:mt-3">
+            Shop
+          </h1>
         </div>
 
-        <div className="grid lg:grid-cols-[260px_1fr] gap-14">
-          {/* Sidebar */}
+        {/* Mobile: horizontal scrollable category chips */}
 
-          <aside>
+        <div className="lg:hidden -mx-4 px-4 mb-8 flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+          <button
+            onClick={() => setSelectedCategory("all")}
+            className={`shrink-0 px-5 py-2 rounded-full border text-sm transition ${
+              selectedCategory === "all"
+                ? "bg-black text-white border-black"
+                : "border-gray-300 text-gray-600"
+            }`}
+          >
+            All
+          </button>
+
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              onClick={() => setSelectedCategory(category.id.toString())}
+              className={`shrink-0 px-5 py-2 rounded-full border text-sm transition ${
+                selectedCategory === category.id.toString()
+                  ? "bg-black text-white border-black"
+                  : "border-gray-300 text-gray-600"
+              }`}
+            >
+              {category.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid lg:grid-cols-[260px_1fr] gap-8 lg:gap-14">
+          {/* Sidebar — desktop only */}
+
+          <aside className="hidden lg:block">
             <div className="sticky top-28">
               <h3 className="text-xl font-semibold mb-6">Categories</h3>
 
@@ -128,15 +159,15 @@ function Shop() {
           {/* Products */}
 
           <div>
-            <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
-              <p className="text-gray-500">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-10 gap-3 sm:gap-6">
+              <p className="text-sm sm:text-base text-gray-500">
                 Showing {filteredProducts.length} Products
               </p>
 
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="border px-5 py-3"
+                className="border px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base w-full sm:w-auto"
               >
                 <option value="latest">Newest</option>
                 <option value="price-low">Price: Low to High</option>
@@ -146,11 +177,13 @@ function Shop() {
             </div>
 
             {filteredProducts.length === 0 ? (
-              <div className="text-center py-32">
-                <h2 className="text-3xl font-serif">No Products Found</h2>
+              <div className="text-center py-20 sm:py-32">
+                <h2 className="text-2xl sm:text-3xl font-serif">
+                  No Products Found
+                </h2>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-10">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

@@ -40,15 +40,17 @@ function OrderDetails() {
   };
 
   if (!order) {
-    return <h1 className="p-10">Loading...</h1>;
+    return <h1 className="p-4 sm:p-10">Loading...</h1>;
   }
 
   return (
     <AdminLayout>
-      <div className="p-10">
-        <h1 className="text-4xl font-bold mb-8">Order #{order.id}</h1>
+      <div className="p-4 sm:p-6 lg:p-10">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-8">
+          Order #{order.id}
+        </h1>
 
-        <div className="space-y-2 mb-10">
+        <div className="space-y-2 mb-8 sm:mb-10 text-sm sm:text-base">
           <p>
             <strong>Name:</strong> {order.customerName}
           </p>
@@ -66,27 +68,30 @@ function OrderDetails() {
           </p>
         </div>
 
-        <h2 className="text-2xl font-bold mb-4">Products</h2>
+        <h2 className="text-xl sm:text-2xl font-bold mb-4">Products</h2>
 
         {order.items.map((item) => (
-          <div key={item.id} className="border-b py-3 flex justify-between">
-            <span>{item.product.title}</span>
+          <div
+            key={item.id}
+            className="border-b py-3 grid grid-cols-3 gap-2 text-sm sm:text-base"
+          >
+            <span className="truncate">{item.product.title}</span>
 
-            <span>Qty: {item.quantity}</span>
+            <span className="text-center">Qty: {item.quantity}</span>
 
-            <span>Rs. {item.price}</span>
+            <span className="text-right">Rs. {item.price}</span>
           </div>
         ))}
 
-        <h2 className="text-2xl font-bold mt-8">
+        <h2 className="text-xl sm:text-2xl font-bold mt-6 sm:mt-8">
           Total: Rs. {order.totalPrice}
         </h2>
 
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-0">
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="border p-3"
+            className="border p-2.5 sm:p-3 text-sm sm:text-base"
           >
             <option>Pending</option>
 
@@ -103,7 +108,7 @@ function OrderDetails() {
 
           <button
             onClick={handleUpdate}
-            className="ml-4 bg-black text-white px-6 py-3"
+            className="sm:ml-4 bg-black text-white px-6 py-2.5 sm:py-3 text-sm sm:text-base"
           >
             Update
           </button>

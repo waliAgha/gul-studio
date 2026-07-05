@@ -29,11 +29,11 @@ function EditProduct() {
 
   const [featured, setFeatured] = useState(false);
 
-  const [image, setImage] = useState("");
-
-  const [preview, setPreview] = useState("");
+  const [images, setImages] = useState([]); // array of image URLs/filenames
 
   const [categories, setCategories] = useState([]);
+
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     fetchProduct();
@@ -58,9 +58,15 @@ function EditProduct() {
 
       setFeatured(product.featured);
 
-      setImage(product.image);
+      // Fallback: older products may only have `image`, not `images`
+      const existingImages =
+        product.images && product.images.length > 0
+          ? product.images
+          : product.image
+            ? [product.image]
+            : [];
 
-      setPreview(product.image);
+      setImages(existingImages);
 
       setCategoryId(product.category.id);
     } catch (error) {
@@ -90,23 +96,42 @@ function EditProduct() {
   };
 
   const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
+    const files = Array.from(e.target.files);
 
-    if (!file) return;
+    if (files.length === 0) return;
 
     try {
-      const result = await uploadImage(file);
+      setUploading(true);
 
-      setImage(result.imageUrl);
+      const uploaded = [];
 
-      setPreview(result.imageUrl);
+      for (const file of files) {
+        const result = await uploadImage(file, "products");
+
+        uploaded.push(result.imageUrl);
+      }
+
+      setImages((prev) => [...prev, ...uploaded]);
     } catch (error) {
       console.error(error);
+      alert("Some images failed to upload");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
     }
+  };
+
+  const handleRemoveImage = (index) => {
+    setImages((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (images.length === 0) {
+      alert("Please keep at least one image");
+      return;
+    }
 
     try {
       const token = localStorage.getItem("token");
@@ -119,7 +144,8 @@ function EditProduct() {
           description,
           price,
           stock,
-          image,
+          image: images[0], // main/thumbnail image stays as the first one
+          images,
           featured,
           categoryId: Number(categoryId),
         },
@@ -138,48 +164,50 @@ function EditProduct() {
 
   return (
     <AdminLayout>
-      <div className="p-10">
-        <h1 className="text-4xl font-bold mb-10">Edit Product</h1>
+      <div className="p-4 sm:p-6 lg:p-10">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-10">
+          Edit Product
+        </h1>
 
         <form onSubmit={handleSubmit} className="max-w-2xl">
           <input
             type="text"
             value={title}
             onChange={handleTitleChange}
-            className="border w-full p-3 mb-4"
+            className="border w-full p-2.5 sm:p-3 mb-4 text-sm sm:text-base"
           />
 
           <input
             type="text"
             value={slug}
             readOnly
-            className="border w-full p-3 mb-4 bg-gray-100"
+            className="border w-full p-2.5 sm:p-3 mb-4 bg-gray-100 text-sm sm:text-base"
           />
 
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="border w-full p-3 mb-4"
+            className="border w-full p-2.5 sm:p-3 mb-4 text-sm sm:text-base"
           />
 
           <input
             type="number"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            className="border w-full p-3 mb-4"
+            className="border w-full p-2.5 sm:p-3 mb-4 text-sm sm:text-base"
           />
 
           <input
             type="number"
             value={stock}
             onChange={(e) => setStock(e.target.value)}
-            className="border w-full p-3 mb-4"
+            className="border w-full p-2.5 sm:p-3 mb-4 text-sm sm:text-base"
           />
 
           <select
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="border w-full p-3 mb-4"
+            className="border w-full p-2.5 sm:p-3 mb-4 text-sm sm:text-base"
           >
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
@@ -188,7 +216,7 @@ function EditProduct() {
             ))}
           </select>
 
-          <label className="block mb-4">
+          <label className="block mb-4 text-sm sm:text-base">
             <input
               type="checkbox"
               checked={featured}
@@ -198,11 +226,54 @@ function EditProduct() {
             <span className="ml-2">Featured</span>
           </label>
 
-          <input type="file" onChange={handleImageUpload} className="mb-4" />
+          <label className="block text-xs sm:text-sm text-gray-500 mb-2">
+            Product Images (first image is the main thumbnail)
+          </label>
 
-          {preview && <img src={preview} alt="" className="w-40 mb-4" />}
+          <input
+            type="file"
+            multiple
+            accept="image/*"
+            onChange={handleImageUpload}
+            className="mb-4 text-sm"
+          />
 
-          <button className="bg-black text-white px-6 py-3">
+          {uploading && <p className="text-sm">Uploading...</p>}
+
+          {images.length > 0 && (
+            <div className="flex flex-wrap gap-3 sm:gap-4 mb-6">
+              {images.map((img, index) => (
+                <div key={index} className="relative">
+                  <img
+                    src={img}
+                    alt={`Product ${index + 1}`}
+                    className={`w-24 h-24 sm:w-32 sm:h-32 object-cover rounded border-2 ${
+                      index === 0 ? "border-black" : "border-transparent"
+                    }`}
+                  />
+
+                  {index === 0 && (
+                    <span className="absolute bottom-1 left-1 bg-black text-white text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded">
+                      Main
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveImage(index)}
+                    className="absolute -top-2 -right-2 bg-red-500 text-white w-6 h-6 rounded-full text-sm leading-none"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <button
+            className="bg-black text-white px-6 py-2.5 sm:py-3 text-sm sm:text-base w-full sm:w-auto"
+            disabled={uploading}
+          >
             Update Product
           </button>
         </form>

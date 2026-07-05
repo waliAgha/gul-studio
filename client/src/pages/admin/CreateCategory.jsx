@@ -77,58 +77,72 @@ function CreateCategory() {
 
   return (
     <AdminLayout>
-      <div className="max-w-3xl mx-auto p-10">
-        <h1 className="text-4xl font-bold mb-8">Create Category</h1>
+      <div className="max-w-3xl mx-auto p-4 sm:p-6 lg:p-10">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-8">
+          Create Category
+        </h1>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           <div>
-            <label className="block mb-2 font-medium">Category Name</label>
+            <label className="block mb-2 font-medium text-sm sm:text-base">
+              Category Name
+            </label>
 
             <input
-              className="border w-full p-3 rounded"
+              className="border w-full p-2.5 sm:p-3 rounded text-sm sm:text-base"
               value={name}
               onChange={handleNameChange}
             />
           </div>
 
           <div>
-            <label className="block mb-2 font-medium">Slug</label>
+            <label className="block mb-2 font-medium text-sm sm:text-base">
+              Slug
+            </label>
 
             <input
-              className="border w-full p-3 rounded bg-gray-100"
+              className="border w-full p-2.5 sm:p-3 rounded bg-gray-100 text-sm sm:text-base"
               value={slug}
               readOnly
             />
           </div>
 
           <div>
-            <label className="block mb-2 font-medium">Category Image</label>
+            <label className="block mb-2 font-medium text-sm sm:text-base">
+              Category Image
+            </label>
 
-            <input type="file" onChange={handleImageUpload} />
+            <input
+              type="file"
+              onChange={handleImageUpload}
+              className="text-sm"
+            />
 
-            {uploading && <p className="mt-2">Uploading...</p>}
+            {uploading && <p className="mt-2 text-sm">Uploading...</p>}
 
             {preview && (
               <img
                 src={preview}
                 alt="Preview"
-                className="mt-4 w-48 rounded border"
+                className="mt-4 w-32 sm:w-48 rounded border"
               />
             )}
           </div>
 
           <div>
-            <label className="block mb-2 font-medium">Display Order</label>
+            <label className="block mb-2 font-medium text-sm sm:text-base">
+              Display Order
+            </label>
 
             <input
               type="number"
-              className="border w-full p-3 rounded"
+              className="border w-full p-2.5 sm:p-3 rounded text-sm sm:text-base"
               value={displayOrder}
               onChange={(e) => setDisplayOrder(e.target.value)}
             />
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 text-sm sm:text-base">
             <input
               type="checkbox"
               checked={featured}
@@ -140,7 +154,7 @@ function CreateCategory() {
 
           <button
             disabled={uploading}
-            className="bg-black text-white px-8 py-3 rounded hover:bg-stone-800 transition"
+            className="bg-black text-white px-8 py-2.5 sm:py-3 rounded hover:bg-stone-800 transition w-full sm:w-auto text-sm sm:text-base"
           >
             Save Category
           </button>
