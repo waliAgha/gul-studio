@@ -17,6 +17,7 @@ import CreateProduct from "../pages/admin/CreateProduct";
 import EditProduct from "../pages/admin/EditProduct";
 import Orders from "../pages/admin/Orders";
 import OrderDetails from "../pages/admin/OrderDetails";
+import HomepageCMS from "../pages/admin/HomepageCMS";
 
 import Categories from "../pages/admin/Categories";
 import CreateCategory from "../pages/admin/CreateCategory";
@@ -114,6 +115,15 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <EditCategory />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/homepage"
+        element={
+          <ProtectedRoute>
+            <HomepageCMS />
           </ProtectedRoute>
         }
       />

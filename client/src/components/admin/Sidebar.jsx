@@ -1,9 +1,15 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Package, ShoppingBag, Layers } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingBag,
+  Layers,
+  Home,
+} from "lucide-react";
 
 function Sidebar() {
   return (
-    <aside className="w-72 bg-black text-white flex flex-col">
+    <aside className="sticky top-0 h-screen w-72 bg-black text-white flex flex-col">
       <div className="p-8 border-b border-neutral-800">
         <h1 className="text-3xl font-semibold tracking-wide">Gul Studio</h1>
 
@@ -21,6 +27,18 @@ function Sidebar() {
         >
           <LayoutDashboard size={20} />
           Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/admin/homepage"
+          className={({ isActive }) =>
+            `flex items-center gap-3 px-4 py-3 rounded-lg transition ${
+              isActive ? "bg-white text-black!" : "hover:bg-neutral-900"
+            }`
+          }
+        >
+          <Home size={20} />
+          Homepage
         </NavLink>
 
         <NavLink

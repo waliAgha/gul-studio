@@ -3,6 +3,7 @@ const Category = require("../entities/Category");
 const Product = require("../entities/Product");
 const Order = require("../entities/Order");
 const OrderItem = require("../entities/OrderItem");
+const HomepageSection = require("../entities/HomepageSection");
 
 const { DataSource } = require("typeorm");
 
@@ -23,7 +24,7 @@ const AppDataSource = new DataSource({
 
   logging: false,
 
-  entities: [User, Category, Product, Order, OrderItem],
+  entities: [User, Category, Product, Order, OrderItem, HomepageSection],
 });
 
 module.exports = AppDataSource;

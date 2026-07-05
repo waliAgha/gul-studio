@@ -1,21 +1,32 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const looks = [
-  {
-    id: 1,
-    image: "/look1.jpg",
-    title: "Evening Elegance",
-    subtitle: "Luxury Pret Collection",
-  },
-  {
-    id: 2,
-    image: "/look2.jpg",
-    title: "Minimal Grace",
-    subtitle: "Ready To Wear",
-  },
-];
-
 function ShopTheLook() {
+  const [shop, setShop] = useState({
+    title: "Shop The Look",
+    description:
+      "Curated outfits styled to perfection. Discover complete looks inspired by effortless elegance.",
+    products: [],
+  });
+
+  useEffect(() => {
+    loadShop();
+  }, []);
+
+  const loadShop = async () => {
+    try {
+      const res = await fetch("http://localhost:5000/api/homepage/shop");
+
+      const result = await res.json();
+
+      if (result.data) {
+        setShop(result.data);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   return (
     <section className="py-28 bg-white">
       <div className="max-w-7xl mx-auto px-6">
@@ -24,23 +35,24 @@ function ShopTheLook() {
             Inspiration
           </p>
 
-          <h2 className="text-5xl font-light mt-4">Shop The Look</h2>
+          <h2 className="text-5xl font-light mt-4">
+            {shop.title || "Shop The Look"}
+          </h2>
 
           <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
-            Curated outfits styled to perfection. Discover complete looks
-            inspired by effortless elegance.
+            {shop.description}
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-10">
-          {looks.map((look) => (
+          {shop.products?.map((product) => (
             <div
-              key={look.id}
+              key={product.id}
               className="group relative overflow-hidden rounded-xl"
             >
               <img
-                src={look.image}
-                alt={look.title}
+                src={product.image}
+                alt={product.title}
                 className="h-[650px] w-full object-cover duration-700 group-hover:scale-110"
               />
 
@@ -48,13 +60,17 @@ function ShopTheLook() {
 
               <div className="absolute bottom-10 left-10 text-white">
                 <p className="uppercase tracking-[0.3em] text-sm">
-                  {look.subtitle}
+                  {product.category?.name}
                 </p>
 
-                <h3 className="text-4xl font-light mt-3">{look.title}</h3>
+                <h3 className="text-4xl font-light mt-3">{product.title}</h3>
+
+                <p className="mt-3 text-xl font-medium">
+                  Rs. {Number(product.price).toLocaleString()}
+                </p>
 
                 <Link
-                  to="/shop"
+                  to={`/product/${product.slug}`}
                   className="inline-block mt-8 border border-white px-8 py-3 uppercase tracking-[0.2em] text-sm hover:bg-white hover:text-black transition"
                 >
                   Shop Now

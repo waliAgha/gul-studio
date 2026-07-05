@@ -1,15 +1,9 @@
 export const BRAND = {
-  name: "Gul Studio",
+  name: "GUL STUDIO",
 
-  email: "info@gulstudio.com",
+  email: "support@gulstudio.pk",
 
-  whatsapp: "+923000000000",
+  whatsapp: "+92 300 1234567",
 
-  instagram: "https://instagram.com/gulstudio",
-
-  address: "Islamabad, Pakistan",
-
-  heroTitle: "Timeless Elegance",
-
-  heroSubtitle: "Luxury Ready-To-Wear Collection For Modern Women",
+  address: "Peshwar, Pakistan",
 };

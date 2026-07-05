@@ -10,6 +10,7 @@ router.post("/", upload.single("image"), (req, res) => {
   res.json({
     filename: req.file.filename,
     folder,
+    image: `/uploads/${folder}/${req.file.filename}`, // <-- add this
     imageUrl: `http://localhost:5000/uploads/${folder}/${req.file.filename}`,
   });
 });

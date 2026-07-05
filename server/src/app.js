@@ -8,6 +8,7 @@ const productRoutes = require("./routes/productRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const homepageRoutes = require("./routes/homepageRoutes");
 
 const app = express();
 
@@ -26,6 +27,8 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/categories", categoryRoutes);
 
 app.use("/api/orders", orderRoutes);
+
+app.use("/api/homepage", homepageRoutes);
 
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 

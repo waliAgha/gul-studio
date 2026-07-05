@@ -57,7 +57,7 @@ function Navbar() {
               </h1>
 
               <p className="text-[10px] uppercase tracking-[0.45em] text-gray-500 mt-1">
-                Luxury Ready-To-Wear
+                Timeless Elegance
               </p>
             </Link>
 

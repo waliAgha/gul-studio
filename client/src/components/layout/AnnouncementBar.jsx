@@ -1,16 +1,43 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 function AnnouncementBar() {
+  const [announcement, setAnnouncement] = useState({
+    text: "",
+    buttonText: "",
+    buttonLink: "",
+  });
+
+  useEffect(() => {
+    loadAnnouncement();
+  }, []);
+
+  const loadAnnouncement = async () => {
+    try {
+      const res = await fetch(
+        "http://localhost:5000/api/homepage/announcement",
+      );
+
+      const data = await res.json();
+
+      if (data.data) {
+        setAnnouncement(data.data);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   return (
     <div className="bg-black text-white">
       <div className="max-w-7xl mx-auto h-10 flex items-center justify-center px-4 text-xs uppercase tracking-[0.25em]">
-        <span>Free Shipping on Orders Above Rs. 5,000</span>
+        <span>{announcement.text}</span>
 
         <Link
-          to="/shop"
+          to={announcement.buttonLink}
           className="ml-6 underline underline-offset-4 hover:text-[#D6C6A8] transition"
         >
-          Shop Now
+          {announcement.buttonText}
         </Link>
       </div>
     </div>

@@ -23,21 +23,21 @@ function ProductCard({ product }) {
   };
 
   return (
-    <div className="group">
+    <div className="group cursor-pointer">
       {/* Image */}
 
-      <div className="relative overflow-hidden rounded-2xl bg-[#f8f8f8]">
+      <div className="relative overflow-hidden rounded-2xl bg-[#f8f8f8] shadow-sm transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl">
         <Link to={`/product/${product.slug}`}>
           <img
             src={getImageUrl(product.image)}
             alt={product.title}
-            className="h-[430px] w-full object-cover transition duration-700 group-hover:scale-110"
+            className="h-[430px] w-full object-cover transition-all duration-700 ease-out group-hover:scale-110"
           />
         </Link>
 
         {/* Dark overlay */}
 
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition duration-500" />
+        <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/10 transition duration-500" />
 
         {/* Featured */}
 
