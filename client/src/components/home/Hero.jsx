@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_URL } from "../../config";
 
 function Hero() {
   const [hero, setHero] = useState({
@@ -18,7 +19,7 @@ function Hero() {
 
   const loadHero = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/homepage/hero");
+      const res = await fetch(`${API_URL}/api/homepage/hero`);
 
       const result = await res.json();
 
@@ -32,7 +33,7 @@ function Hero() {
 
   const imageUrl = hero.image.startsWith("http")
     ? hero.image
-    : `http://localhost:5000${hero.image}`;
+    : `${API_URL}${hero.image}`;
 
   return (
     <section className="relative h-[70vh] sm:h-[80vh] lg:h-[90vh] overflow-hidden">

@@ -1,9 +1,9 @@
-const API_URL = "http://localhost:5000/api/orders/my-orders";
+import { API_URL } from "../config";
 
 export const getMyOrders = async () => {
   const token = localStorage.getItem("token");
 
-  const response = await fetch(API_URL, {
+  const response = await fetch(`${API_URL}/api/orders/my-orders`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

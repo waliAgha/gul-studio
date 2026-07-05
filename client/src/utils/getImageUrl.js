@@ -1,4 +1,5 @@
-const BASE_URL = "http://localhost:5000/uploads";
+import { API_URL } from "../config";
+const BASE_URL = `${API_URL}/uploads`;
 
 export function getImageUrl(filename, folder = "products") {
   if (!filename) return "";

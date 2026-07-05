@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_URL } from "../../config";
 
 function ShopTheLook() {
   const [shop, setShop] = useState({
@@ -15,7 +16,7 @@ function ShopTheLook() {
 
   const loadShop = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/homepage/shop");
+      const res = await fetch(`${API_URL}/api/homepage/shop`);
 
       const result = await res.json();
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../../../config";
 
 function BrandStoryEditor({ goBack }) {
   const [saving, setSaving] = useState(false);
@@ -17,7 +18,7 @@ function BrandStoryEditor({ goBack }) {
 
   const loadBrand = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/homepage/brand");
+      const res = await fetch(`${API_URL}/api/homepage/brand`);
 
       const data = await res.json();
 
@@ -47,7 +48,7 @@ function BrandStoryEditor({ goBack }) {
 
     try {
       const res = await fetch(
-        "http://localhost:5000/api/upload?folder=homepage",
+        `${API_URL}/api/upload?folder=homepage`,
         {
           method: "POST",
           body: formData,
@@ -73,7 +74,7 @@ function BrandStoryEditor({ goBack }) {
     try {
       setSaving(true);
 
-      await fetch("http://localhost:5000/api/homepage/brand", {
+      await fetch(`${API_URL}/api/homepage/brand`, {
         method: "PUT",
 
         headers: {
@@ -200,7 +201,7 @@ function BrandStoryEditor({ goBack }) {
             <img
               src={
                 brand.image
-                  ? `http://localhost:5000${brand.image}`
+                  ? `${API_URL}${brand.image}`
                   : "/placeholder.jpg"
               }
               alt="Brand Preview"

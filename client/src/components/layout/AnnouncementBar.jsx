@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { API_URL } from "../../config";
 
 function AnnouncementBar() {
   const [announcement, setAnnouncement] = useState({
@@ -15,7 +16,7 @@ function AnnouncementBar() {
   const loadAnnouncement = async () => {
     try {
       const res = await fetch(
-        "http://localhost:5000/api/homepage/announcement",
+        `${API_URL}/api/homepage/announcement`,
       );
 
       const data = await res.json();

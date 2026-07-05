@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/orders";
+import { API_URL } from "../config";
 
 export const createOrder = async (orderData) => {
   const token = localStorage.getItem("token");
@@ -11,7 +11,7 @@ export const createOrder = async (orderData) => {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(API_URL, {
+  const response = await fetch(`${API_URL}/api/orders`, {
     method: "POST",
     headers,
     body: JSON.stringify(orderData),
@@ -29,7 +29,7 @@ export const createOrder = async (orderData) => {
 export const getOrders = async () => {
   const token = localStorage.getItem("token");
 
-  const response = await fetch(API_URL, {
+  const response = await fetch(`${API_URL}/api/orders`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -45,7 +45,7 @@ export const getOrders = async () => {
 export const getOrder = async (id) => {
   const token = localStorage.getItem("token");
 
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await fetch(`${API_URL}/api/orders/${id}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -61,7 +61,7 @@ export const getOrder = async (id) => {
 export const updateOrderStatus = async (id, status) => {
   const token = localStorage.getItem("token");
 
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await fetch(`${API_URL}/api/orders/${id}`, {
     method: "PUT",
 
     headers: {

@@ -10,6 +10,8 @@ import { updateProduct } from "../../services/updateProductService";
 
 import AdminLayout from "../../components/admin/AdminLayout";
 
+import { API_URL } from "../../config";
+
 function EditProduct() {
   const { id } = useParams();
 
@@ -42,7 +44,7 @@ function EditProduct() {
 
   const fetchProduct = async () => {
     try {
-      const response = await fetch(`http://localhost:5000/api/products/${id}`);
+      const response = await fetch(`${API_URL}/api/products/${id}`);
 
       const product = await response.json();
 

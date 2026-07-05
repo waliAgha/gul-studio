@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/upload";
+import { API_URL } from "../config";
 
 export const uploadImage = async (file, folder = "products") => {
   const formData = new FormData();
@@ -7,7 +7,7 @@ export const uploadImage = async (file, folder = "products") => {
 
   formData.append("folder", folder);
 
-  const response = await fetch(API_URL, {
+  const response = await fetch(`${API_URL}/api/upload`, {
     method: "POST",
     body: formData,
   });

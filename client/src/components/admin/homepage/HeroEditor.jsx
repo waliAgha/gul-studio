@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { API_URL } from "../../../config";
 
 function HeroEditor({ goBack }) {
   const [hero, setHero] = useState({
@@ -13,7 +14,7 @@ function HeroEditor({ goBack }) {
     loadHero();
   }, []);
   const loadHero = async () => {
-    const res = await fetch("http://localhost:5000/api/homepage/hero");
+    const res = await fetch(`${API_URL}/api/homepage/hero`);
 
     const data = await res.json();
 
@@ -40,7 +41,7 @@ function HeroEditor({ goBack }) {
     formData.append("image", file);
 
     const res = await fetch(
-      "http://localhost:5000/api/upload?folder=homepage",
+      `${API_URL}/api/upload?folder=homepage`,
       {
         method: "POST",
         body: formData,
@@ -58,7 +59,7 @@ function HeroEditor({ goBack }) {
   const saveHero = async () => {
     setSaving(true);
 
-    await fetch("http://localhost:5000/api/homepage/hero", {
+    await fetch(`${API_URL}/api/homepage/hero`, {
       method: "PUT",
 
       headers: {
@@ -100,7 +101,7 @@ function HeroEditor({ goBack }) {
         <div>
           {hero.image && (
             <img
-              src={`http://localhost:5000${hero.image}`}
+              src={`${API_URL}${hero.image}`}
               className="rounded-xl w-full h-48 sm:h-72 object-cover border mb-4 sm:mb-5"
             />
           )}
@@ -166,7 +167,7 @@ function HeroEditor({ goBack }) {
           <div className="relative rounded-2xl overflow-hidden shadow-xl border h-[320px] sm:h-[450px] lg:h-[650px]">
             <img
               src={
-                hero.image ? `http://localhost:5000${hero.image}` : "/hero.jpg"
+                hero.image ? `${API_URL}${hero.image}` : "/hero.jpg"
               }
               alt=""
               className="absolute inset-0 w-full h-full object-cover"

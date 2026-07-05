@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import AdminLayout from "../../components/admin/AdminLayout";
+import { API_URL } from "../../config";
 
 import { uploadImage } from "../../services/uploadService";
 import { getCategoryById } from "../../services/categoryAdminService";
@@ -38,7 +39,7 @@ function EditCategory() {
             setPreview(data.image);
           } else {
             setPreview(
-              `http://localhost:5000/uploads/categories/${data.image}`,
+              `${API_URL}/uploads/categories/${data.image}`,
             );
           }
         }

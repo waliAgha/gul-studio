@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../../../config";
 
 function TrustSectionEditor({ goBack }) {
   const [saving, setSaving] = useState(false);
@@ -17,7 +18,7 @@ function TrustSectionEditor({ goBack }) {
   }, []);
 
   const loadTrust = async () => {
-    const res = await fetch("http://localhost:5000/api/homepage/trust");
+    const res = await fetch(`${API_URL}/api/homepage/trust`);
 
     const data = await res.json();
 
@@ -40,7 +41,7 @@ function TrustSectionEditor({ goBack }) {
   const saveTrust = async () => {
     setSaving(true);
 
-    await fetch("http://localhost:5000/api/homepage/trust", {
+    await fetch(`${API_URL}/api/homepage/trust`, {
       method: "PUT",
 
       headers: {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../../../config";
 
 function AnnouncementEditor({ goBack }) {
   const [saving, setSaving] = useState(false);
@@ -14,7 +15,7 @@ function AnnouncementEditor({ goBack }) {
   }, []);
 
   const loadAnnouncement = async () => {
-    const res = await fetch("http://localhost:5000/api/homepage/announcement");
+    const res = await fetch(`${API_URL}/api/homepage/announcement`);
 
     const data = await res.json();
 
@@ -34,7 +35,7 @@ function AnnouncementEditor({ goBack }) {
     try {
       setSaving(true);
 
-      await fetch("http://localhost:5000/api/homepage/announcement", {
+      await fetch(`${API_URL}/api/homepage/announcement`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

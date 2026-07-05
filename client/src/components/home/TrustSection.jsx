@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FiTruck, FiRefreshCcw, FiShield, FiAward } from "react-icons/fi";
+import { API_URL } from "../../config";
 
 function TrustSection() {
   const [trust, setTrust] = useState({
@@ -17,7 +18,7 @@ function TrustSection() {
 
   const loadTrust = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/homepage/trust");
+      const res = await fetch(`${API_URL}/api/homepage/trust`);
 
       const result = await res.json();
 
@@ -39,7 +40,7 @@ function TrustSection() {
   return (
     <section className="border-y bg-[#faf8f4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-10">
           {trust.cards?.map((item, index) => (
             <div key={index} className="text-center">
               <div className="flex justify-center text-[#B79B6C] mb-2 sm:mb-4">

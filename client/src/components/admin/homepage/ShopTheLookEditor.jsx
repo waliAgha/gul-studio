@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../../../config";
 
 function ShopTheLookEditor({ goBack }) {
   const [saving, setSaving] = useState(false);
@@ -18,7 +19,7 @@ function ShopTheLookEditor({ goBack }) {
 
   const loadProducts = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/products");
+      const res = await fetch(`${API_URL}/api/products`);
 
       const data = await res.json();
 
@@ -30,7 +31,7 @@ function ShopTheLookEditor({ goBack }) {
 
   const loadSection = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/homepage/shop");
+      const res = await fetch(`${API_URL}/api/homepage/shop`);
 
       const data = await res.json();
 
@@ -69,7 +70,7 @@ function ShopTheLookEditor({ goBack }) {
     try {
       setSaving(true);
 
-      await fetch("http://localhost:5000/api/homepage/shop", {
+      await fetch(`${API_URL}/api/homepage/shop`, {
         method: "PUT",
 
         headers: {

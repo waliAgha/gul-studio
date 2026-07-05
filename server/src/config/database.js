@@ -24,6 +24,10 @@ const AppDataSource = new DataSource({
 
   logging: false,
 
+  ssl: {
+    rejectUnauthorized: false, // required for Supabase's managed Postgres
+  },
+
   entities: [User, Category, Product, Order, OrderItem, HomepageSection],
 });
 

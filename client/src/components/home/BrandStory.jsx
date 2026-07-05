@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_URL } from "../../config";
 
 function BrandStory() {
   const [brand, setBrand] = useState({
@@ -18,7 +19,7 @@ function BrandStory() {
 
   const loadBrandStory = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/homepage/brand");
+      const res = await fetch(`${API_URL}/api/homepage/brand`);
 
       const result = await res.json();
 
@@ -32,7 +33,7 @@ function BrandStory() {
 
   const imageUrl = brand.image.startsWith("http")
     ? brand.image
-    : `http://localhost:5000${brand.image}`;
+    : `${API_URL}${brand.image}`;
 
   return (
     <section className="bg-[#faf7f2] py-14 sm:py-20 lg:py-28">

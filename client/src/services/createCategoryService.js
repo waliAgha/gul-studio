@@ -1,7 +1,7 @@
-const API_URL = "http://localhost:5000/api/categories";
+import { API_URL } from "../config";
 
 export const createCategory = async (category, token) => {
-  const response = await fetch(API_URL, {
+  const response = await fetch(`${API_URL}/api/categories`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -1,7 +1,7 @@
-const API_URL = "http://localhost:5000/api/categories";
+import { API_URL } from "../config";
 
 export const updateCategory = async (id, category, token) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await fetch(`${API_URL}/api/categories/${id}`, {
     method: "PUT",
 
     headers: {

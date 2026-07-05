@@ -1,7 +1,7 @@
-const API_URL = "http://localhost:5000/api/products";
+import { API_URL } from "../config";
 
 export const deleteProduct = async (id, token) => {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await fetch(`${API_URL}/api/products/${id}`, {
     method: "DELETE",
 
     headers: {
