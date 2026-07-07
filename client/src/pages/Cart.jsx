@@ -6,6 +6,8 @@ import {
   decreaseQuantity,
 } from "../redux/slices/cartSlice";
 
+import { getImageUrl } from "../utils/getImageUrl";
+
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 
@@ -39,7 +41,7 @@ function Cart() {
               >
                 <div className="flex gap-4 sm:gap-6 items-center">
                   <img
-                    src={item.image}
+                    src={getImageUrl(item.image)}
                     alt={item.title}
                     className="w-20 h-28 sm:w-28 sm:h-36 object-cover shrink-0"
                   />
