@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_URL } from "../../config";
+import { getImageUrl } from "../../utils/getImageUrl";
 
 function ShopTheLook() {
   const [shop, setShop] = useState({
@@ -52,7 +53,7 @@ function ShopTheLook() {
               className="group relative overflow-hidden rounded-xl"
             >
               <img
-                src={product.image}
+                src={getImageUrl(product.image)}
                 alt={product.title}
                 className="h-[380px] sm:h-[500px] lg:h-[650px] w-full object-cover duration-700 group-hover:scale-110"
               />

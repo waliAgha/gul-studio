@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../../../config";
+import { getImageUrl } from "../../../utils/getImageUrl";
 
 function ShopTheLookEditor({ goBack }) {
   const [saving, setSaving] = useState(false);
@@ -149,7 +150,7 @@ function ShopTheLookEditor({ goBack }) {
                   />
 
                   <img
-                    src={product.image}
+                    src={getImageUrl(product.image)}
                     className="w-12 h-12 sm:w-16 sm:h-16 rounded object-cover shrink-0"
                     alt={product.title}
                   />
@@ -194,7 +195,7 @@ function ShopTheLookEditor({ goBack }) {
                 className="border rounded-xl overflow-hidden bg-white"
               >
                 <img
-                  src={product.image}
+                  src={getImageUrl(product.image)}
                   className="h-36 sm:h-56 w-full object-cover"
                   alt={product.title}
                 />

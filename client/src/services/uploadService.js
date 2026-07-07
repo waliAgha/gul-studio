@@ -5,9 +5,7 @@ export const uploadImage = async (file, folder = "products") => {
 
   formData.append("image", file);
 
-  formData.append("folder", folder);
-
-  const response = await fetch(`${API_URL}/api/upload`, {
+  const response = await fetch(`${API_URL}/api/upload?folder=${folder}`, {
     method: "POST",
     body: formData,
   });
