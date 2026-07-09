@@ -1,4 +1,5 @@
 const AppDataSource = require("../config/database");
+const { deleteImageFile } = require("../utils/deleteImage");
 
 const getCategories = async (req, res) => {
   try {
@@ -80,6 +81,14 @@ const updateCategory = async (req, res) => {
       });
     }
 
+    // If the image is being replaced with a different one, delete the old file
+    const oldImage = category.image;
+    const newImage = req.body.image;
+
+    if (oldImage && newImage && oldImage !== newImage) {
+      deleteImageFile(oldImage, "categories");
+    }
+
     categoryRepo.merge(category, req.body);
 
     await categoryRepo.save(category);
@@ -108,6 +117,10 @@ const deleteCategory = async (req, res) => {
       return res.status(404).json({
         message: "Category not found",
       });
+    }
+
+    if (category.image) {
+      deleteImageFile(category.image, "categories");
     }
 
     await categoryRepo.remove(category);

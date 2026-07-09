@@ -1,29 +1,12 @@
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    const folder = req.query.folder || "products";
-
-    const uploadPath = path.join(__dirname, "../../uploads", folder);
-
-    if (!fs.existsSync(uploadPath)) {
-      fs.mkdirSync(uploadPath, { recursive: true });
-    }
-
-    cb(null, uploadPath);
-  },
-
-  filename: (req, file, cb) => {
-    const folder = req.query.folder || "products";
-
-    const filename = `${folder}-${Date.now()}${path.extname(file.originalname)}`;
-
-    cb(null, filename);
-  },
-});
+// Memory storage — the file arrives as a buffer instead of being
+// written to disk immediately. This lets uploadRoutes.js resize and
+// compress the image with sharp (converting to WebP) before saving
+// it into the correct uploads/products or uploads/categories folder.
+const storage = multer.memoryStorage();
 
 module.exports = multer({
   storage,
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB raw upload limit, before compression
 });

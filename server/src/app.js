@@ -30,7 +30,13 @@ app.use("/api/orders", orderRoutes);
 
 app.use("/api/homepage", homepageRoutes);
 
-app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "../uploads"), {
+    maxAge: "30d",
+    immutable: true,
+  }),
+);
 
 app.get("/", (req, res) => {
   res.json({

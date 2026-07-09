@@ -1,5 +1,6 @@
 const AppDataSource = require("../config/database");
 const HomepageSection = require("../entities/HomepageSection");
+const { deleteImageFile } = require("../utils/deleteImage");
 
 const homepageRepository = AppDataSource.getRepository(HomepageSection);
 
@@ -68,6 +69,15 @@ exports.updateSection = async (req, res) => {
         data,
       });
     } else {
+      // If this section previously had an image and it's being replaced
+      // with a different one, delete the old file from disk
+      const oldImage = homepageSection.data?.image;
+      const newImage = data?.image;
+
+      if (oldImage && newImage && oldImage !== newImage) {
+        deleteImageFile(oldImage, "homepage");
+      }
+
       homepageSection.data = data;
     }
 

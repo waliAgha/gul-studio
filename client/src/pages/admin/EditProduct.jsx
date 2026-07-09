@@ -12,6 +12,8 @@ import AdminLayout from "../../components/admin/AdminLayout";
 
 import { API_URL } from "../../config";
 
+import { getImageUrl } from "../../utils/getImageUrl";
+
 function EditProduct() {
   const { id } = useParams();
 
@@ -110,7 +112,7 @@ function EditProduct() {
       for (const file of files) {
         const result = await uploadImage(file, "products");
 
-        uploaded.push(result.imageUrl);
+        uploaded.push(result.filename);
       }
 
       setImages((prev) => [...prev, ...uploaded]);
@@ -247,7 +249,7 @@ function EditProduct() {
               {images.map((img, index) => (
                 <div key={index} className="relative">
                   <img
-                    src={img}
+                    src={getImageUrl(img)}
                     alt={`Product ${index + 1}`}
                     className={`w-24 h-24 sm:w-32 sm:h-32 object-cover rounded border-2 ${
                       index === 0 ? "border-black" : "border-transparent"

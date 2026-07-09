@@ -1,4 +1,5 @@
 const AppDataSource = require("../config/database");
+const { deleteImageFile } = require("../utils/deleteImage");
 
 const createProduct = async (req, res) => {
   try {
@@ -166,12 +167,29 @@ const updateProduct = async (req, res) => {
       product.category = category;
     }
 
+    // Figure out which images existed before this edit, so we can
+    // delete any that were removed/replaced by the user in this update
+    const oldImages =
+      product.images && product.images.length > 0
+        ? product.images
+        : product.image
+          ? [product.image]
+          : [];
+
+    const newImages = images || [];
+
+    const removedImages = oldImages.filter(
+      (oldImg) => !newImages.includes(oldImg),
+    );
+
+    removedImages.forEach((filename) => deleteImageFile(filename, "products"));
+
     product.title = title;
     product.slug = slug;
     product.description = description;
     product.price = price;
     product.image = image;
-    product.images = images || [];
+    product.images = newImages;
     product.stock = stock;
     product.featured = featured;
 
@@ -190,6 +208,7 @@ const updateProduct = async (req, res) => {
 const deleteProduct = async (req, res) => {
   try {
     const productRepo = AppDataSource.getRepository("Product");
+    const orderItemRepo = AppDataSource.getRepository("OrderItem");
 
     const product = await productRepo.findOne({
       where: {
@@ -203,14 +222,32 @@ const deleteProduct = async (req, res) => {
       });
     }
 
-    await productRepo.remove(product);
+    const orderCount = await orderItemRepo.count({
+      where: { product: { id: product.id } },
+    });
 
+    if (orderCount > 0) {
+      return res.status(400).json({
+        message:
+          "This product can't be deleted because it has existing orders. Try marking it out of stock or unfeaturing it instead.",
+      });
+    }
+
+    const imagesToDelete =
+      product.images && product.images.length > 0
+        ? product.images
+        : product.image
+          ? [product.image]
+          : [];
+
+    imagesToDelete.forEach((filename) => deleteImageFile(filename, "products"));
+
+    await productRepo.remove(product);
     return res.json({
       message: "Product deleted successfully",
     });
   } catch (error) {
     console.log(error);
-
     return res.status(500).json({
       message: "Server Error",
     });
